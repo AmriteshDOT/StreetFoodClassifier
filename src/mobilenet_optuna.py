@@ -1,4 +1,4 @@
-# mobilenet_pipeline.py
+
 import tensorflow as tf
 from tensorflow.keras import layers, Model, Input
 from tensorflow.keras.applications.mobilenet_v2 import preprocess_input, MobileNetV2
@@ -8,7 +8,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 
-# ---------------- Data augmentation (global)
 data_augmentation = tf.keras.Sequential(
     [
         layers.RandomFlip("horizontal"),
