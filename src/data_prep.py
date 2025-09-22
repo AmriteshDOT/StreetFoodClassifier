@@ -27,7 +27,6 @@ def prepare_data():
     class_names = train_val_ds.class_names
 
     train_size = int(0.8 * len(train_val_ds))
-    val_size = len(train_val_ds) - train_size
 
     train_ds = train_val_ds.take(train_size)
     val_ds = train_val_ds.skip(train_size)
@@ -37,3 +36,13 @@ def prepare_data():
     val_ds = val_ds.cache().prefetch(buffer_size=AUTOTUNE)
     test_ds = test_ds.cache().prefetch(buffer_size=AUTOTUNE)
     return train_ds, val_ds, test_ds, class_names
+
+
+def main():
+    train_ds, val_ds, test_ds, classes = prepare_data()
+    # print(classes)
+    # print("Train:", len(train_ds), "Val:", len(val_ds), "Test:", len(test_ds))
+
+
+if __name__ == "__main__":
+    main()

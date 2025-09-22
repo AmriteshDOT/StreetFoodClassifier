@@ -1,11 +1,19 @@
+# train_basic_cnn_module.py
 import tensorflow as tf
 from tensorflow.keras import layers, models
 from tensorflow.keras.callbacks import EarlyStopping, ModelCheckpoint
+import data_prep
+
+data_augmentation = tf.keras.Sequential(
+    [
+        layers.RandomFlip("horizontal"),
+        layers.RandomRotation(0.1),
+        layers.RandomZoom(0.1),
+    ]
+)
 
 
-def train_basic_cnn(train_ds, val_ds, test_ds, class_names):
-    num_classes = 20
-
+def train_basic_cnn(train_ds, val_ds, test_ds, num_classes):
     model = models.Sequential(
         [
             data_augmentation,
@@ -29,6 +37,7 @@ def train_basic_cnn(train_ds, val_ds, test_ds, class_names):
     )
 
     model.summary()
+
     early_stopping = EarlyStopping(
         monitor="val_accuracy", patience=3, restore_best_weights=True
     )
@@ -45,3 +54,13 @@ def train_basic_cnn(train_ds, val_ds, test_ds, class_names):
     )
 
     return model, history, test_ds
+
+
+def main():
+    train_ds, val_ds, test_ds, class_names = data_prep.prepare_data()
+    num_classes = 20
+    model, history, test_ds = train_basic_cnn(train_ds, val_ds, test_ds, num_classes)
+
+
+if __name__ == "__main__":
+    main()
